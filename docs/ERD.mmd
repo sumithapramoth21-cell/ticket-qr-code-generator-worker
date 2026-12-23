@@ -1,0 +1,46 @@
+erDiagram
+    STAFF_USER ||--o{ TICKET : creates
+    TICKET ||--o{ TICKET_EVENT : records
+    STAFF_USER ||--o{ TICKET_EVENT : performs
+    TICKET ||--o| IDEMPOTENCY_KEY : protects
+
+    STAFF_USER {
+        uuid id PK
+        string external_subject UK
+        string display_name
+        string role
+        boolean is_active
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    TICKET {
+        uuid id PK
+        string ticket_number UK
+        string ticket_type
+        int quantity
+        string qr_payload_hash UK
+        string status
+        timestamptz issued_at
+        timestamptz expires_at
+        uuid created_by FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    TICKET_EVENT {
+        uuid id PK
+        uuid ticket_id FK
+        uuid actor_id FK
+        string event_type
+        jsonb event_metadata
+        timestamptz created_at
+    }
+
+    IDEMPOTENCY_KEY {
+        string key PK
+        uuid ticket_id FK
+        string request_hash
+        timestamptz expires_at
+        timestamptz created_at
+    }
