@@ -1,0 +1,19 @@
+{
+  "name": "ticket-qr-code-generator-worker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "latest",
+    "eslint": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}

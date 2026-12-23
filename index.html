@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ticket QR Code Generator Worker" />
+    <title>Ticket QR Code Generator Worker</title>
+  </head>
+  <body>
+    <main id="app" class="shell">
+      <header class="page-header">
+        <p class="eyebrow">Operations</p>
+        <h1>Ticket QR Code Generator Worker</h1>
+        <p class="intro">Create a consistent ticket record and display its QR payload for floor staff.</p>
+      </header>
+
+      <section id="connection-status" class="status" role="status" aria-live="polite" hidden></section>
+      <section id="message" class="message" role="status" aria-live="polite" hidden></section>
+
+      <section class="card" aria-labelledby="create-heading">
+        <h2 id="create-heading">Create ticket</h2>
+        <form id="ticket-form" novalidate>
+          <div class="field">
+            <label for="ticketType">Ticket type</label>
+            <select id="ticketType" name="ticketType" required aria-describedby="ticketType-error">
+              <option value="">Choose a type</option>
+              <option value="standard">Standard</option>
+              <option value="priority">Priority</option>
+              <option value="vip">VIP</option>
+            </select>
+            <p id="ticketType-error" class="field-error" data-error-for="ticketType"></p>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="100" step="1" inputmode="numeric" required aria-describedby="quantity-error" />
+            <p id="quantity-error" class="field-error" data-error-for="quantity"></p>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="notes" name="notes" maxlength="500" aria-describedby="notes-error"></textarea>
+            <p id="notes-error" class="field-error" data-error-for="notes"></p>
+          </div>
+
+          <button id="submit-button" type="submit">Generate QR ticket</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="result-heading">
+        <div class="section-heading">
+          <h2 id="result-heading">Latest ticket</h2>
+          <button id="refresh-button" class="secondary" type="button">Refresh list</button>
+        </div>
+        <div id="ticket-list" aria-live="polite"><p class="empty-state">No data found</p></div>
+      </section>
+    </main>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
