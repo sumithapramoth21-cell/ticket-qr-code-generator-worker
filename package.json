@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server.js",
     "build": "vite build",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint ."
   },
   "devDependencies": {
-    "@vitejs/plugin-basic-ssl": "latest",
     "eslint": "latest",
     "vite": "latest",
     "vitest": "latest"
